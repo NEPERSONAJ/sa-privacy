@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Политика конфиденциальности</title>
+<style>
+:root{color-scheme:dark light}
+body{margin:0;background:#0b0f14;color:#c7d0da;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+h1{color:#fff;font-size:26px;margin:0 0 6px}
+h2{color:#eef2f6;font-size:18px;margin:30px 0 8px}
+.upd{color:#7a8795;font-size:13px;margin:0 0 8px}
+ul{padding-left:22px;margin:8px 0} li{margin:4px 0}
+a{color:#6ca8ff}
+strong{color:#e6ecf2}
+</style></head><body><div class="wrap">
+<h1>Политика конфиденциальности</h1>
+<p class="upd">Действует с 25 декабря 2026</p>
+
+<h2>1. Кто мы</h2>
+<p>Приложения <strong>Sigma VPN</strong> (cfd.trafanet.vpn.sigma) и <strong>Alpha VPN</strong> (cfd.trafanet.vpn.alpha) — VPN-клиенты, предоставляющие доступ в интернет через серверы оператора. Контактный email: <a href="mailto:zhickharev@gmail.com">zhickharev@gmail.com</a>.</p>
+
+<h2>2. Какие данные мы собираем</h2>
+<ul>
+<li><strong>device_id</strong> — обезличенный хеш устройства (SHA-256(Android ID + соль)). Не привязан к Google-аккаунту, IMEI или номеру телефона.</li>
+<li><strong>FCM-токен</strong> — для отправки уведомлений о подписке. Хранится зашифрованным.</li>
+<li><strong>идентификатор подписки</strong> — внутренний номер, связывающий устройство с оплаченным тарифом.</li>
+<li><strong>last_seen_at</strong> — время последнего запроса к backend (для статистики MAU).</li>
+<li><strong>audit-логи</strong> — IP, путь запроса, статус и время. Хранятся 90 дней. Используются для расследования инцидентов.</li>
+<li><strong>трафик через VPN</strong> — НЕ логируется. Клиент не ведёт access-log запрашиваемых доменов и URL.</li>
+</ul>
+
+<h2>3. Что мы НЕ собираем</h2>
+<ul>
+<li>Ваши имя, email, телефон (если только сами не указали при оплате через ЮKassa).</li>
+<li>Список посещённых сайтов, домены, поисковые запросы.</li>
+<li>Контакты, фото, видео, файлы, сообщения.</li>
+<li>Геолокацию устройства.</li>
+<li>Данные банковских карт (платежи через ЮKassa, мы видим только статус).</li>
+</ul>
+
+<h2>4. Зачем нужны данные</h2>
+<ul>
+<li>device_id — связать сессию с подпиской.</li>
+<li>FCM-токен — слать предупреждения «подписка истекает через 3 дня».</li>
+<li>audit-логи — отследить взлом / DDoS, выполнить запросы юр.органов в рамках 152-ФЗ.</li>
+</ul>
+
+<h2>5. Где данные хранятся</h2>
+<p>Сервер расположен в <strong>России</strong> (ст. 18 152-ФЗ), PostgreSQL с шифрованием master-key (AES-256-GCM). Резервные копии ежедневно, хранятся 30 дней.</p>
+
+<h2>6. Передача третьим лицам</h2>
+<ul>
+<li><strong>Google Firebase</strong> — отправка push-уведомлений (FCM). FCM-токен передаётся в Google.</li>
+<li><strong>ЮKassa</strong> — платежи. Передаются параметры заказа (сумма, тариф). Карточные данные обрабатываются ЮKassa, не нами.</li>
+<li><strong>Провайдер инфраструктуры</strong> — для создания аккаунта передаётся обезличенный логин (без имени, email и телефона).</li>
+<li>Никаким другим лицам данные не передаются. Не продаём, не делимся в маркетинговых целях.</li>
+</ul>
+
+<h2>7. Ваши права</h2>
+<p>В рамках GDPR / 152-ФЗ вы можете запросить:</p>
+<ul>
+<li>Список собранных о вас данных.</li>
+<li>Удаление device_id и связанных записей (через zhickharev@gmail.com).</li>
+<li>Отзыв согласия на обработку — приведёт к деактивации подписки.</li>
+</ul>
+
+<h2>8. Возрастные ограничения</h2>
+<p>Сервис не предназначен для лиц младше 18 лет. Если узнаем о регистрации несовершеннолетнего — данные удалим.</p>
+
+<h2>9. Удаление аккаунта</h2>
+<p>Запросить удаление аккаунта и связанных данных можно письмом на <a href="mailto:zhickharev@gmail.com">zhickharev@gmail.com</a> либо через поддержку в приложении. Данные удаляются в течение 30 дней.</p>
+
+<h2>10. Изменения политики</h2>
+<p>Политика может обновляться. Новая версия публикуется на этой странице. Существенные изменения — push-уведомлением в приложении.</p>
+
+<h2>11. Контакты</h2>
+<p>Все вопросы по обработке персональных данных: <a href="mailto:zhickharev@gmail.com">zhickharev@gmail.com</a></p>
+</div></body></html>
